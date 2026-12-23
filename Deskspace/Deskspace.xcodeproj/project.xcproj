@@ -11,21 +11,8 @@
     ],
   },
   "files": [
+    { "kind": "folder", "path": "Deskspace", "target-membership": [ "Deskspace" ] },
     {
-      "kind": "folder",
-      "path": "Deskspace",
-      "target-membership": [
-        "Deskspace",
-      ],
-      "membership-exceptions": [
-        {
-          "target": "Deskspace",
-          "exclusions": [
-            "CreatingWorkflow.swift",
-          ],
-        },
-      ],
-    }, {
       "kind": "group",
       "name": "Products",
       "children": [

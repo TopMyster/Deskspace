@@ -38,7 +38,7 @@ struct ContentView: View {
             }
         }, detail: {
             if CreatingFlow {
-                CreatingWorkflow()
+                CreatingWorkflow(workflows: $workflows)
             } else {
                 RunWorkFlow()
             }
