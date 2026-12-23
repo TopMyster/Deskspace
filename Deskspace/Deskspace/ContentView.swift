@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @State var workflows: [Workflow] = []
     @State var CreatingFlow = false
+    @State var CurrFlow: UUID? = nil
     var body: some View {
         NavigationSplitView(sidebar: {
             HStack {
@@ -33,8 +34,27 @@ struct ContentView: View {
             }
             List {
                 ForEach(workflows) { flow in
-                    Text(flow.title)
-                }
+                        Button {
+                            withAnimation {
+                                CurrFlow = flow.id
+                                CreatingFlow = false
+                            }
+                        } label: {
+                            HStack {
+                                Text(flow.title)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8)
+                                .fill(flow.id == CurrFlow ? .gray.opacity(0.2) : Color.clear)
+                        )
+                        .listRowSeparator(.hidden)
+                    }
             }
         }, detail: {
             if CreatingFlow {
