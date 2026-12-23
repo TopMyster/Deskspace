@@ -7,23 +7,28 @@ struct ContentView: View {
         NavigationSplitView(sidebar: {
             HStack {
                 Button {
-                    CreatingFlow = true
+                    withAnimation(.spring) {
+                        CreatingFlow = true
+                    }
                 } label: {
                     Image(systemName: "plus")
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 5)
                 }
                 .buttonStyle(.borderless)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 5)
                 .glassEffect(CreatingFlow ? .regular : .identity)
+                .sensoryFeedback(.alignment, trigger: CreatingFlow)
                 
                 Button {
-                    CreatingFlow = false
+                    withAnimation(.spring) {
+                        CreatingFlow = false
+                    }
                 } label: {
                     Image(systemName: "play.fill")
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 5)
                 }
                 .buttonStyle(.borderless)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 5)
                 .glassEffect(!CreatingFlow ? .regular : .identity)
             }
             List {
