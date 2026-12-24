@@ -1,13 +1,15 @@
 import Foundation
 import SwiftUI
+import SwiftData
 
-struct Workflow: Identifiable {
+@Model
+class Workflow: Identifiable {
     var id = UUID()
     var title: String
-    var websites: [NewWebsite]?
-    var apps: [NewApp]?
+    var websites: [NewWebsite]
+    var apps: [NewApp]
     
-    init(id: UUID = UUID(), title: String, websites: [NewWebsite]? = nil, apps: [NewApp]? = nil) {
+    init(id: UUID = UUID(), title: String, websites: [NewWebsite] = [], apps: [NewApp] = []) {
         self.id = id
         self.title = title
         self.websites = websites

@@ -1,7 +1,8 @@
 import SwiftUI
+import SwiftData
 
 struct RunWorkFlow: View {
-    @Binding var workflows: [Workflow]
+    @Query var workflows: [Workflow]
     @Binding var CurrFlow: UUID
     var body: some View {
         if !workflows.isEmpty {
@@ -32,11 +33,11 @@ struct RunWorkFlow: View {
     }
     
     func RunFlow(current: Workflow) {
-        for app in (current.apps!) {
+        for app in (current.apps) {
             NSWorkspace.shared.open(app.app)
         }
         
-        for site in (current.websites!) {
+        for site in (current.websites) {
             if let CurrLink = site.link {
                 NSWorkspace.shared.open(CurrLink)
             }

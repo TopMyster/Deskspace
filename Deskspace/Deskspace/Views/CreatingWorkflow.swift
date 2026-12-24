@@ -1,18 +1,19 @@
 import SwiftUI
 internal import UniformTypeIdentifiers
 internal import System
+import SwiftData
 
 struct CreatingWorkflow: View {
+    @Environment(\.modelContext) private var modelContext
     @Binding var CreatingFlow: Bool
     @State var NewTitle: String = ""
     @State var NewApps: [NewApp] = []
     @State var NewWebsites: [NewWebsite] = []
     @State private var DraftTitle: String = ""
     @State private var DraftApp: URL = URL(filePath: "")!
-    @State private var DraftIcon: NSImage? = nil
     @State private var DraftSiteTitle: String = ""
     @State private var DraftWebsite: String = ""
-    @Binding var workflows: [Workflow]
+    @Query var workflows: [Workflow]
     @State private var Picker: Bool = false
     @State private var isHoveredSite: Bool = false
     @State private var isHoveredApp: Bool = false
@@ -66,9 +67,7 @@ struct CreatingWorkflow: View {
                                         for url in urls {
                                             DraftTitle = url.deletingPathExtension().lastPathComponent
                                             DraftApp = url
-                                            DraftIcon = NSWorkspace.shared.icon(forFile: url.path())
-                                            NewApps.append(NewApp(title: DraftTitle, app: DraftApp, icon: DraftIcon!))
-                                            DraftIcon = nil
+                                            NewApps.append(NewApp(title: DraftTitle, app: DraftApp))
                                             DraftTitle = ""
                                             DraftApp = URL(filePath: "")
                                         }
@@ -216,7 +215,7 @@ struct CreatingWorkflow: View {
                 
                 Button("Create Workflow") {
                     if !NewTitle.isEmpty && (!NewApps.isEmpty || !NewWebsites.isEmpty) {
-                        workflows.append(Workflow(title: NewTitle, websites: NewWebsites, apps: NewApps))
+                        modelContext.insert(Workflow(title: NewTitle, websites: NewWebsites, apps: NewApps))
                         NewTitle = ""
                         NewApps = []
                         NewWebsites = []

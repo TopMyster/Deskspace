@@ -1,7 +1,9 @@
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
-    @State var workflows: [Workflow] = []
+    @Environment(\.modelContext) var modelContext
+    @Query var workflows: [Workflow]
     @State var CreatingFlow: Bool = false
     @State var CurrFlow: UUID = UUID()
     @State var isHoveredFlow: Bool = false
@@ -55,7 +57,7 @@ struct ContentView: View {
                         .listRowSeparator(.hidden)
                         .contextMenu {
                             Button(role: .destructive) {
-                                workflows.removeAll { $0.id == CurrFlow }
+                                modelContext.delete(flow)
                             } label: {
                                 Label("Delete", systemImage: "trash")
                             }
@@ -67,7 +69,7 @@ struct ContentView: View {
                         if (isHoveredFlow && CurrHoveredFlow == flow.id) {
                             Button(role: .destructive) {
                                 withAnimation(.spring) {
-                                    workflows.removeAll { $0.id == flow.id }
+                                    modelContext.delete(flow)
                                 }
                             } label: {
                                 withAnimation(.spring) {
@@ -87,11 +89,16 @@ struct ContentView: View {
         }, detail: {
             let curr = workflows.first(where: { $0.id == CurrFlow })
             if CreatingFlow {
-                CreatingWorkflow(CreatingFlow: $CreatingFlow, workflows: $workflows)
+                CreatingWorkflow(CreatingFlow: $CreatingFlow)
             } else {
-                RunWorkFlow(workflows: $workflows, CurrFlow: $CurrFlow)
+                RunWorkFlow(CurrFlow: $CurrFlow)
                     .navigationTitle((curr != nil) ? curr!.title : "Deskspace")
             }
         })
+        .onAppear {
+            if let firstTab = workflows.first {
+                CurrFlow = firstTab.id
+            }
+        }
     }
 }

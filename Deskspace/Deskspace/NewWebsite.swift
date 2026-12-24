@@ -1,6 +1,8 @@
 import Foundation
+import SwiftData
 
-struct NewWebsite: Identifiable {
+@Model
+final class NewWebsite: Identifiable {
     var id = UUID()
     var title: String
     var link: URL?
