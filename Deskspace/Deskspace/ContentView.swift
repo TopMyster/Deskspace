@@ -57,10 +57,12 @@ struct ContentView: View {
                     }
             }
         }, detail: {
+            let curr = workflows.first(where: { $0.id == CurrFlow })
             if CreatingFlow {
                 CreatingWorkflow(CreatingFlow: $CreatingFlow, workflows: $workflows)
             } else {
                 RunWorkFlow(workflows: $workflows, CurrFlow: $CurrFlow)
+                    .navigationTitle((curr != nil) ? curr!.title : "Deskspace")
             }
         })
     }
