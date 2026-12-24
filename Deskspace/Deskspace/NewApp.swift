@@ -1,13 +1,16 @@
 import Foundation
+import AppKit
 
 struct NewApp: Identifiable {
     var id = UUID()
     var title: String
-    var bundle: String
+    var app: URL
+    var icon: NSImage
     
-    init(id: UUID = UUID(), title: String, bundle: String) {
+    init(id: UUID = UUID(), title: String, app: URL, icon: NSImage) {
         self.id = id
         self.title = title
-        self.bundle = bundle
+        self.app = app
+        self.icon = icon
     }
 }

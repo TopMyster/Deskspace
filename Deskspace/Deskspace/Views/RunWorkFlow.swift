@@ -9,11 +9,11 @@ struct RunWorkFlow: View {
                 Text(workflow.title)
                     .font(.largeTitle)
                 
-                Button("Start Workflow", systemImage: "play.fill"){
+                Button("Open Workflow", systemImage: "play.fill"){
                     RunFlow(current: workflow)
                 }
                 .buttonStyle(.borderless)
-                .font(.title2)
+                .font(.title3)
                 .padding(.horizontal, 15)
                 .padding(.vertical, 10)
                 .glassEffect(.regular)
@@ -33,9 +33,7 @@ struct RunWorkFlow: View {
     
     func RunFlow(current: Workflow) {
         for app in (current.apps!) {
-            if let CurrBundle = NSWorkspace.shared.urlForApplication(withBundleIdentifier: app.bundle) {
-                NSWorkspace.shared.open(CurrBundle)
-            }
+            NSWorkspace.shared.open(app.app)
         }
         
         for site in (current.websites!) {

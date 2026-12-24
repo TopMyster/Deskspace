@@ -1,14 +1,18 @@
 import SwiftUI
+internal import UniformTypeIdentifiers
+internal import System
 
 struct CreatingWorkflow: View {
     @State var NewTitle: String = ""
     @State var NewApps: [NewApp] = []
     @State var NewWebsites: [NewWebsite] = []
     @State private var DraftTitle: String = ""
-    @State private var DraftBundle: String = ""
+    @State private var DraftApp: URL = URL(filePath: "")!
+    @State private var DraftIcon: NSImage? = nil
     @State private var DraftSiteTitle: String = ""
     @State private var DraftWebsite: String = ""
     @Binding var workflows: [Workflow]
+    @State private var Picker: Bool = false
     
     var body: some View {
         ScrollView {
@@ -47,20 +51,25 @@ struct CreatingWorkflow: View {
                         }
                         
                         VStack(alignment: .leading, spacing: 10) {
-                            TextField("Name", text: $DraftTitle)
-                            TextField("Bundle", text: $DraftBundle)
-                            
                             HStack {
-                                Spacer()
                                 
                                 Button("Add App") {
-                                    if !DraftTitle.isEmpty && !DraftBundle.isEmpty {
-                                        NewApps.append(NewApp(title: DraftTitle, bundle: DraftBundle))
-                                        DraftTitle = ""
-                                        DraftBundle = ""
+                                    Picker.toggle()
+                                }
+                                .fileImporter(isPresented: $Picker, allowedContentTypes: [.application], allowsMultipleSelection: true)
+                                {result in
+                                    if case .success(let urls) = result {
+                                        for url in urls {
+                                            DraftTitle = url.deletingPathExtension().lastPathComponent
+                                            DraftApp = url
+                                            DraftIcon = NSWorkspace.shared.icon(forFile: url.path())
+                                            NewApps.append(NewApp(title: DraftTitle, app: DraftApp, icon: DraftIcon!))
+                                            DraftIcon = nil
+                                            DraftTitle = ""
+                                            DraftApp = URL(filePath: "")
+                                        }
                                     }
                                 }
-                                .disabled(DraftTitle.isEmpty || DraftBundle.isEmpty)
                             }
                         }
                         
@@ -73,14 +82,11 @@ struct CreatingWorkflow: View {
                                     .foregroundStyle(.secondary)
                                 ForEach(NewApps) {app in
                                     HStack {
-                                        Image(systemName: "app.fill")
+                                        Image(nsImage: app.icon)
                                         
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text(app.title)
                                                 .font(.body.weight(.medium))
-                                            Text(app.bundle)
-                                                .font(.caption)
-                                                .foregroundStyle(.secondary)
                                         }
                                     }
                                     
