@@ -89,9 +89,23 @@ struct CreatingWorkflow: View {
                                             Text(app.title)
                                                 .font(.body.weight(.medium))
                                         }
+                                        
+                                        Spacer()
                                     }
-                                    
-                                    Spacer()
+                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                        Button(role: .destructive) {
+                                            NewApps.removeAll { $0.id == app.id }
+                                        } label: {
+                                            Label("Delete", systemImage: "trash")
+                                        }
+                                    }
+                                    .contextMenu {
+                                        Button(role: .destructive) {
+                                            NewApps.removeAll { $0.id == app.id }
+                                        } label: {
+                                            Label("Delete", systemImage: "trash")
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -148,8 +162,20 @@ struct CreatingWorkflow: View {
                                                 .foregroundStyle(.secondary)
                                         }
                                     }
-                                    
-                                    Spacer()
+                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                        Button(role: .destructive) {
+                                            NewWebsites.removeAll { $0.id == site.id }
+                                        } label: {
+                                            Label("Delete", systemImage: "trash")
+                                        }
+                                    }
+                                    .contextMenu {
+                                        Button(role: .destructive) {
+                                            NewWebsites.removeAll { $0.id == site.id }
+                                        } label: {
+                                            Label("Delete", systemImage: "trash")
+                                        }
+                                    }
                                 }
                             }
                         }

@@ -54,6 +54,20 @@ struct ContentView: View {
                                 .fill(flow.id == CurrFlow && !CreatingFlow ? .gray.opacity(0.2) : Color.clear)
                         )
                         .listRowSeparator(.hidden)
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                            Button(role: .destructive) {
+                                workflows.removeAll { $0.id == CurrFlow }
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                        }
+                        .contextMenu {
+                            Button(role: .destructive) {
+                                workflows.removeAll { $0.id == CurrFlow }
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                        }
                     }
             }
         }, detail: {
