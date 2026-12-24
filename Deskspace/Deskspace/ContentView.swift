@@ -3,7 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @State var workflows: [Workflow] = []
     @State var CreatingFlow = false
-    @State var CurrFlow: UUID? = nil
+    @State var CurrFlow: UUID = UUID()
     var body: some View {
         NavigationSplitView(sidebar: {
             HStack {
@@ -60,7 +60,7 @@ struct ContentView: View {
             if CreatingFlow {
                 CreatingWorkflow(workflows: $workflows)
             } else {
-                RunWorkFlow()
+                RunWorkFlow(workflows: $workflows, CurrFlow: $CurrFlow)
             }
         })
     }
