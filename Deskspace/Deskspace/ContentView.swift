@@ -2,7 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State var workflows: [Workflow] = []
-    @State var CreatingFlow = false
+    @State var CreatingFlow: Bool = false
     @State var CurrFlow: UUID = UUID()
     var body: some View {
         NavigationSplitView(sidebar: {
@@ -51,14 +51,14 @@ struct ContentView: View {
                         .buttonStyle(.plain)
                         .background(
                             RoundedRectangle(cornerRadius: 8)
-                                .fill(flow.id == CurrFlow ? .gray.opacity(0.2) : Color.clear)
+                                .fill(flow.id == CurrFlow && !CreatingFlow ? .gray.opacity(0.2) : Color.clear)
                         )
                         .listRowSeparator(.hidden)
                     }
             }
         }, detail: {
             if CreatingFlow {
-                CreatingWorkflow(workflows: $workflows)
+                CreatingWorkflow(CreatingFlow: $CreatingFlow, workflows: $workflows)
             } else {
                 RunWorkFlow(workflows: $workflows, CurrFlow: $CurrFlow)
             }

@@ -14,8 +14,8 @@ struct RunWorkFlow: View {
                 }
                 .buttonStyle(.borderless)
                 .font(.title3)
-                .padding(.horizontal, 15)
-                .padding(.vertical, 10)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
                 .glassEffect(.regular)
             }
             
@@ -37,7 +37,7 @@ struct RunWorkFlow: View {
         }
         
         for site in (current.websites!) {
-            if let CurrLink = URL(string: site.link) {
+            if let CurrLink = site.link {
                 NSWorkspace.shared.open(CurrLink)
             }
         }

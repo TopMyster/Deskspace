@@ -3,6 +3,7 @@ internal import UniformTypeIdentifiers
 internal import System
 
 struct CreatingWorkflow: View {
+    @Binding var CreatingFlow: Bool
     @State var NewTitle: String = ""
     @State var NewApps: [NewApp] = []
     @State var NewWebsites: [NewWebsite] = []
@@ -119,7 +120,7 @@ struct CreatingWorkflow: View {
                                 
                                 Button("Add Website") {
                                     if !DraftSiteTitle.isEmpty && !DraftWebsite.isEmpty {
-                                        NewWebsites.append(NewWebsite(title: DraftSiteTitle, link: DraftWebsite))
+                                        NewWebsites.append(NewWebsite(title: DraftSiteTitle, link: URL(string: DraftWebsite)))
                                         DraftSiteTitle = ""
                                         DraftWebsite = ""
                                     }
@@ -142,7 +143,7 @@ struct CreatingWorkflow: View {
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text(site.title)
                                                 .font(.body.weight(.medium))
-                                            Text(site.link)
+                                            Text(site.link!.description)
                                                 .font(.caption)
                                                 .foregroundStyle(.secondary)
                                         }
@@ -162,6 +163,7 @@ struct CreatingWorkflow: View {
                         NewTitle = ""
                         NewApps = []
                         NewWebsites = []
+                        CreatingFlow = false                        
                     }
                 }
                 .fontWeight(.semibold)
