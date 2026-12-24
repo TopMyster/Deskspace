@@ -62,10 +62,6 @@ struct ContentView: View {
                                 Label("Delete", systemImage: "trash")
                             }
                         }
-                        .onHover {hover in
-                            isHoveredFlow = hover
-                            CurrHoveredFlow = flow.id
-                        }
                         if (isHoveredFlow && CurrHoveredFlow == flow.id) {
                             Button(role: .destructive) {
                                 withAnimation(.spring) {
@@ -78,6 +74,15 @@ struct ContentView: View {
                             }
                             .buttonStyle(.borderless)
                             .padding(.horizontal, 15)
+                        }
+                    }
+                    .onHover {hover in
+                        if hover {
+                            CurrHoveredFlow = flow.id
+                            isHoveredFlow = true
+                        } else if CurrHoveredFlow == flow.id {
+                            isHoveredFlow = false
+                            CurrHoveredFlow = nil
                         }
                     }
                     .background(
