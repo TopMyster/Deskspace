@@ -4,6 +4,8 @@ struct ContentView: View {
     @State var workflows: [Workflow] = []
     @State var CreatingFlow: Bool = false
     @State var CurrFlow: UUID = UUID()
+    @State var isHoveredFlow: Bool = false
+    @State var CurrHoveredFlow: UUID? = nil
     var body: some View {
         NavigationSplitView(sidebar: {
             HStack {
@@ -34,6 +36,7 @@ struct ContentView: View {
             }
             List {
                 ForEach(workflows) { flow in
+                    HStack {
                         Button {
                             withAnimation {
                                 CurrFlow = flow.id
@@ -49,18 +52,7 @@ struct ContentView: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .background(
-                            RoundedRectangle(cornerRadius: 8)
-                                .fill(flow.id == CurrFlow && !CreatingFlow ? .gray.opacity(0.2) : Color.clear)
-                        )
                         .listRowSeparator(.hidden)
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                            Button(role: .destructive) {
-                                workflows.removeAll { $0.id == CurrFlow }
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
-                        }
                         .contextMenu {
                             Button(role: .destructive) {
                                 workflows.removeAll { $0.id == CurrFlow }
@@ -68,7 +60,29 @@ struct ContentView: View {
                                 Label("Delete", systemImage: "trash")
                             }
                         }
+                        .onHover {hover in
+                            isHoveredFlow = hover
+                            CurrHoveredFlow = flow.id
+                        }
+                        if (isHoveredFlow && CurrHoveredFlow == flow.id) {
+                            Button(role: .destructive) {
+                                withAnimation(.spring) {
+                                    workflows.removeAll { $0.id == flow.id }
+                                }
+                            } label: {
+                                withAnimation(.spring) {
+                                    Image(systemName: "multiply")
+                                }
+                            }
+                            .buttonStyle(.borderless)
+                            .padding(.horizontal, 15)
+                        }
                     }
+                    .background(
+                        RoundedRectangle(cornerRadius: 8)
+                            .fill(flow.id == CurrFlow && !CreatingFlow ? .gray.opacity(0.2) : Color.clear)
+                    )
+                }
             }
         }, detail: {
             let curr = workflows.first(where: { $0.id == CurrFlow })

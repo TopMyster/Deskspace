@@ -14,7 +14,10 @@ struct CreatingWorkflow: View {
     @State private var DraftWebsite: String = ""
     @Binding var workflows: [Workflow]
     @State private var Picker: Bool = false
-    
+    @State private var isHoveredSite: Bool = false
+    @State private var isHoveredApp: Bool = false
+    @State private var currHoveredSite: UUID? = nil
+    @State private var currHoveredApp: UUID? = nil
     var body: some View {
         ScrollView {
             VStack {
@@ -24,7 +27,7 @@ struct CreatingWorkflow: View {
                             .font(.largeTitle)
                             .bold()
                         Text("Build your own workflow with the apps of your choosing")
-                            .font(.subheadline)
+                            .font(.title3)
                             .foregroundStyle(.secondary)
                     }
                     
@@ -89,14 +92,26 @@ struct CreatingWorkflow: View {
                                             Text(app.title)
                                                 .font(.body.weight(.medium))
                                         }
+                                        if isHoveredApp && currHoveredApp == app.id {
+                                            Button(role: .destructive) {
+                                                withAnimation(.spring) {
+                                                    NewApps.removeAll { $0.id == app.id }
+                                                }
+                                            } label: {
+                                                withAnimation(.spring) {
+                                                    Image(systemName: "multiply")
+                                                }
+                                            }
+                                            .buttonStyle(.borderless)
+                                            .padding(.horizontal, 15)
+                                        }
                                         
                                         Spacer()
                                     }
-                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                        Button(role: .destructive) {
-                                            NewApps.removeAll { $0.id == app.id }
-                                        } label: {
-                                            Label("Delete", systemImage: "trash")
+                                    .onHover {hover in
+                                        withAnimation(.snappy) {
+                                            isHoveredApp = hover
+                                            currHoveredApp = app.id
                                         }
                                     }
                                     .contextMenu {
@@ -161,17 +176,33 @@ struct CreatingWorkflow: View {
                                                 .font(.caption)
                                                 .foregroundStyle(.secondary)
                                         }
+                                        if isHoveredSite && currHoveredSite == site.id {
+                                            Button(role: .destructive) {
+                                                withAnimation(.spring) {
+                                                    NewWebsites.removeAll { $0.id == site.id }
+                                                }
+                                            } label: {
+                                                withAnimation(.spring) {
+                                                    Image(systemName: "multiply")
+                                                }
+                                            }
+                                            .buttonStyle(.borderless)
+                                            .padding(.horizontal, 15)
+                                        }
+                                        
+                                        Spacer()
                                     }
-                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                        Button(role: .destructive) {
-                                            NewWebsites.removeAll { $0.id == site.id }
-                                        } label: {
-                                            Label("Delete", systemImage: "trash")
+                                    .onHover {hover in
+                                        withAnimation(.snappy) {
+                                            isHoveredSite = hover
+                                            currHoveredSite = site.id
                                         }
                                     }
                                     .contextMenu {
                                         Button(role: .destructive) {
-                                            NewWebsites.removeAll { $0.id == site.id }
+                                            withAnimation(.spring) {
+                                                NewWebsites.removeAll { $0.id == site.id }
+                                            }
                                         } label: {
                                             Label("Delete", systemImage: "trash")
                                         }
