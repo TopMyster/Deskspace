@@ -16,7 +16,7 @@ Fuchsia is a productivity app for macOS that lets you organize your apps and web
 5. **Custom Workflows** — Create workflows tailored to how you work.
 
 ## Installation
-You can install Fuchsia by installing one of the ```.dmg``` in the <a href="https://github.com/TopMyster/Fuchsia/releases" target="_blank">release page</a>
+You can install Fuchsia by installing one of the ```.dmg``` on the [release page](https://github.com/TopMyster/Fuchsia/releases)
 
 ## Quickstart
 ### Let's create a new workflow
@@ -53,7 +53,9 @@ You can install Fuchsia by installing one of the ```.dmg``` in the <a href="http
 
 Just make a PR or an Issue and I will look into it.
 
+## License
 
+Fuchsia is under an MIT License. For more details check out [LICENSE](https://github.com/TopMyster/Fuchsia/blob/main/LICENSE)
 
 
 
