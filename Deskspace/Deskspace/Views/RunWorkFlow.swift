@@ -5,29 +5,33 @@ struct RunWorkFlow: View {
     @Binding var CurrFlow: UUID
     var body: some View {
         if !workflows.isEmpty {
-            ForEach(workflows) { workflow in
-                if CurrFlow == workflow.id {
-                    Text(workflow.title)
-                        .font(.largeTitle)
+            if let workflow = workflows.first(where: { $0.id == CurrFlow }) {
+                Text(workflow.title)
+                    .font(.largeTitle)
+                
+                Button("Start Workflow", systemImage: "play.fill"){
+                    return
                 }
+                .buttonStyle(.borderless)
+                .font(.title2)
+                .padding(.horizontal, 15)
+                .padding(.vertical, 10)
+                .glassEffect(.regular)
             }
             
-            Button("Start Workflow", systemImage: "play.fill"){
-                
-            }
-            .buttonStyle(.borderless)
-            .font(.title2)
-            .padding(.horizontal, 15)
-            .padding(.vertical, 10)
-            .glassEffect(.regular)
         } else {
             Text("No workflows...")
                 .font(.title)
                 .opacity(0.3)
+                .padding(5)
+            Text("Go to the + tab to create a new workflow")
+                .font(.title3)
+                .foregroundStyle(.secondary)
+                .opacity(0.3)
         }
     }
     
-    func RunFlow() {
+    func RunFlow(current: Workflow) {
         
     }
 }
