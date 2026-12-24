@@ -228,5 +228,6 @@ struct CreatingWorkflow: View {
             }
             .padding(25)
         }
+        .navigationTitle(!NewTitle.isEmpty ? NewTitle : "Untitled")
     }
 }

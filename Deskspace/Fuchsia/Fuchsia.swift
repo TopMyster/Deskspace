@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-@main struct Deskflow: App {
+@main struct Fuchsia: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

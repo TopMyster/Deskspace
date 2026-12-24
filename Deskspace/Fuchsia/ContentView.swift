@@ -97,7 +97,7 @@ struct ContentView: View {
                 CreatingWorkflow(CreatingFlow: $CreatingFlow)
             } else {
                 RunWorkFlow(CurrFlow: $CurrFlow)
-                    .navigationTitle((curr != nil) ? curr!.title : "Deskspace")
+                    .navigationTitle((curr != nil) ? curr!.title : "Fuchsia")
             }
         })
         .onAppear {
