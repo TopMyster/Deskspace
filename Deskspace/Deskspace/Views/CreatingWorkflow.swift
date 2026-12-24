@@ -27,7 +27,7 @@ struct CreatingWorkflow: View {
                         Text("Create")
                             .font(.largeTitle)
                             .bold()
-                        Text("Build your own workflow with the apps of your choosing")
+                        Text("Build your own workflow with the apps and websites of your choosing")
                             .font(.title3)
                             .foregroundStyle(.secondary)
                     }
