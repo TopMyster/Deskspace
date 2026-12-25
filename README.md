@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="" width="128" alt="Fuchsia Icon"/>
+  <img src="https://github.com/user-attachments/assets/b928e532-4ce8-4acb-a1b6-2ff9945da83c" width="128" alt="Fuchsia Icon"/>
   <h1>Fuchsia</h1>
   <h4>All your apps & websites. Organized</h4>
 </div>
